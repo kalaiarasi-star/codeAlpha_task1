@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#eef2f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:500px;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:20px;
+}
+
+.card{
+    border:2px solid #3498db;
+    border-radius:10px;
+    padding:20px;
+    min-height:180px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.card h3{
+    color:#3498db;
+    margin-bottom:10px;
+}
+
+#question{
+    font-size:22px;
+    font-weight:bold;
+}
+
+#answer{
+    margin-top:20px;
+    color:green;
+    font-size:20px;
+    display:none;
+}
+
+button{
+    padding:10px 18px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    color:white;
+    font-size:15px;
+}
+
+.show{
+    background:#27ae60;
+}
+
+.prev,.next{
+    background:#2980b9;
+}
+
+.add{
+    background:#8e44ad;
+}
+
+.edit{
+    background:#f39c12;
+}
+
+.delete{
+    background:#e74c3c;
+}
+
+.buttons{
+    text-align:center;
+}
+
+.form{
+    margin-top:20px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.save{
+    width:100%;
+    background:#16a085;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Flashcard App</h1>
+
+<div class="card">
+
+<h3>Question</h3>
+
+<p id="question"></p>
+
+<p id="answer"></p>
+
+</div>
+
+<div class="buttons">
+<button class="show" onclick="showAnswer()">Show Answer</button>
+
+<button class="prev" onclick="previousCard()">Previous</button>
+
+<button class="next" onclick="nextCard()">Next</button>
+
+<br>
+
+<button class="add" onclick="newCard()">Add</button>
+
+<button class="edit" onclick="editCard()">Edit</button>
+
+<button class="delete" onclick="deleteCard()">Delete</button>
+</div>
+
+<div class="form">
+
+<label>Question</label>
+<textarea id="newQuestion"></textarea>
+
+<label>Answer</label>
+<textarea id="newAnswer"></textarea>
+
+<button class="save" onclick="saveCard()">Save Card</button>
+
+</div>
+
+</div>
+
+<script>
+
+let flashcards=[
+{
+question:"What is HTML?",
+answer:"HTML is the standard markup language for creating web pages."
+},
+{
+question:"What is CSS?",
+answer:"CSS is used to style HTML pages."
+},
+{
+question:"What is JavaScript?",
+answer:"JavaScript adds interactivity to websites."
+}
+];
+
+let current=0;
+let editing=false;
+
+function displayCard(){
+
+document.getElementById("question").innerHTML=flashcards[current].question;
+
+document.getElementById("answer").innerHTML=flashcards[current].answer;
+
+document.getElementById("answer").style.display="none";
+
+}
+
+function showAnswer(){
+
+document.getElementById("answer").style.display="block";
+
+}
+
+function nextCard(){
+
+current++;
+
+if(current>=flashcards.length){
+current=0;
+}
+
+displayCard();
+
+}
+
+function previousCard(){
+
+current--;
+
+if(current<0){
+current=flashcards.length-1;
+}
+
+displayCard();
+
+}
+
+function newCard(){
+
+editing=false;
+
+document.getElementById("newQuestion").value="";
+
+document.getElementById("newAnswer").value="";
+
+}
+
+function editCard(){
+
+editing=true;
+
+document.getElementById("newQuestion").value=flashcards[current].question;
+
+document.getElementById("newAnswer").value=flashcards[current].answer;
+
+}
+
+function saveCard(){
+
+let q=document.getElementById("newQuestion").value.trim();
+
+let a=document.getElementById("newAnswer").value.trim();
+
+if(q=="" || a==""){
+
+alert("Please enter both Question and Answer");
+
+return;
+
+}
+
+if(editing){
+
+flashcards[current].question=q;
+
+flashcards[current].answer=a;
+
+alert("Flashcard Updated!");
+
+}
+else{
+
+flashcards.push({
+question:q,
+answer:a
+});
+
+current=flashcards.length-1;
+
+alert("Flashcard Added!");
+
+}
+
+document.getElementById("newQuestion").value="";
+document.getElementById("newAnswer").value="";
+
+displayCard();
+
+}
+
+function deleteCard(){
+
+if(flashcards.length==1){
+
+alert("At least one flashcard must remain.");
+
+return;
+
+}
+
+if(confirm("Delete this flashcard?")){
+
+flashcards.splice(current,1);
+
+if(current>=flashcards.length){
+
+current=flashcards.length-1;
+
+}
+
+displayCard();
+
+}
+
+}
+
+displayCard();
+
+</script>
+
+</body>
+</html>
